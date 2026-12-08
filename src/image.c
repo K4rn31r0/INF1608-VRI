@@ -6,7 +6,7 @@
 Image *image_create(int width, int height) 
 {
     if (width <= 0 || height <= 0) {
-        perror("image_create: width e height devem ser positivos");
+        fprintf(stderr, "image_create: width e height devem ser positivos");
         return NULL;
     }
 
