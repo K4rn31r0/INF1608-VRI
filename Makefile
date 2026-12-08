@@ -40,7 +40,10 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 # Executaveis de teste
-$(BIN_DIR)/test_%: $(BUILD_DIR)/test/%.o $(filter-out $(BUILD_DIR)/main.o,$(OBJS)) | $(BIN_DIR)
+$(BIN_DIR)/test_%: $(BUILD_DIR)/test/test_%.o $(filter-out $(BUILD_DIR)/main.o,$(OBJS)) | $(BIN_DIR)
+	$(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
+$(BIN_DIR)/test_render: $(BUILD_DIR)/test/test_render.o $(filter-out $(BUILD_DIR)/main.o $(BUILD_DIR)/volume.o,$(OBJS)) | $(BIN_DIR)
 	$(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 
 # Objetos dos testes
