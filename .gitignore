@@ -35,6 +35,8 @@
 *.i*86
 *.x86_64
 *.hex
+bin/vri
+bin/test_*
 
 # Debug files
 *.dSYM/
@@ -56,3 +58,6 @@ dkms.conf
 
 # build directories
 build/
+
+# generated images
+data/
