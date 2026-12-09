@@ -61,3 +61,6 @@ build/
 
 # generated images
 data/
+
+# archive files
+*.7z

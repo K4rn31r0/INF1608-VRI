@@ -8,6 +8,7 @@ BIN_DIR := bin
 SRC_DIR := src
 TEST_DIR := $(SRC_DIR)/test
 BUILD_DIR := build
+ARCHIVE_DIR := VRI
 
 TARGET := $(BIN_DIR)/vri
 
@@ -20,7 +21,7 @@ TEST_OBJS := $(patsubst $(TEST_DIR)/%.c,$(BUILD_DIR)/test/%.o,$(TEST_SRCS))
 
 DEPS := $(OBJS:.o=.d) $(TEST_OBJS:.o=.d)
 
-.PHONY: all test clean
+.PHONY: all test archive clean
 
 all: $(TARGET)
 
@@ -56,6 +57,14 @@ $(BIN_DIR) $(BUILD_DIR):
 	mkdir -p $@
 
 -include $(DEPS)
+
+archive: $(SRCS)
+	@mkdir -p $(ARCHIVE_DIR)
+	@cp -r $(SRC_DIR) $(ARCHIVE_DIR)
+	@cp Makefile $(ARCHIVE_DIR)
+	@cp README.md $(ARCHIVE_DIR)
+	@7z a -t7z $(ARCHIVE_DIR).7z $(ARCHIVE_DIR)
+	@rm -rf $(ARCHIVE_DIR)
 
 clean:
 	rm -rf $(BUILD_DIR) $(TARGET) $(TEST_BINS)
