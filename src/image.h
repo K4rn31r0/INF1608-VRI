@@ -5,6 +5,7 @@
 
 typedef struct {
     int width, height;
+    unsigned char max_val;
     unsigned char *pixels;   /* width*height; pixel (x,y) = pixels[y*width + x] */
 } Image;
 

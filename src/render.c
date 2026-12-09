@@ -26,6 +26,8 @@ static double ray_density(double r, void *ctx)
 
 Image *render_volume(const Volume *vol, const RenderParams *params, int w, int h)
 {
+    unsigned char this_pixel;
+
     if (!vol || !params || !params->tau || w <= 0 || h <= 0) {
         fprintf(stderr, "render_volume: argumentos invalidos");
         return NULL;
@@ -57,7 +59,11 @@ Image *render_volume(const Volume *vol, const RenderParams *params, int w, int h
                 params->n_steps // numero de passos (Simpson) 
             );
             
-            image->pixels[py * w + px] = intensity_to_byte(I);  // "draw call" :)
+            this_pixel = intensity_to_byte(I);  // "draw call" :)
+            image->pixels[py * w + px] = this_pixel;
+            if (this_pixel > image->max_val) {
+                image->max_val = this_pixel;
+            }
         }
     }
 

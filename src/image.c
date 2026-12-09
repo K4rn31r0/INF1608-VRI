@@ -18,6 +18,7 @@ Image *image_create(int width, int height)
 
     img->width = width;
     img->height = height;
+    img->max_val = 0;
     unsigned char *pixels = (unsigned char*) calloc(
         width * height, sizeof(unsigned char)
     );
@@ -52,7 +53,7 @@ int pgm_write(const Image *img, const char *path)
         return -1;
     }
 
-    fprintf(fp, "P2\n%d %d\n255\n", img->width, img->height);
+    fprintf(fp, "P2\n%d %d\n%d\n", img->width, img->height, img->max_val);
     
     for (int y = 0; y < img->height; y++) {
         for (int x = 0; x < img->width; x++) {
