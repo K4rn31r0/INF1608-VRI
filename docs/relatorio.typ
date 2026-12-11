@@ -74,7 +74,9 @@ O método implementado é um ray casting paralelo a um dos eixos coordenados
 comprimento unitário no volume, converte a densidade local em opacidade por
 meio de uma função de transferência e calcula a intensidade resultante pela
 Integral de Renderização Volumétrica. Esse modelo descreve a acumulação de
-emissão atenuada pela opacidade encontrada anteriormente no raio. Isto é, voxels muito opacos logo no início do raio ofuscam os que vêm depois (estruturas da frente "tapam" as de trás). 
+emissão atenuada pela opacidade encontrada anteriormente no raio. Isto é, voxels
+muito opacos logo no início do raio ofuscam os que vêm depois (estruturas da 
+frente "tapam" as de trás). 
 
 Além de implementar a visualização, o trabalho teve como objetivos exercitar a
 integração numérica e a interpolação de dados em uma aplicação completa. A
@@ -192,13 +194,15 @@ liberar memória da imagem e do volume
 
 == Validação da implementação
 
-O programa criou uma imagem de saída PGM ASCII com dimensões 256 × 256, usando alguns parâmetros diferentes dos _defaults_: 16 subintervalos de Simpson e slope de $tau$ igual a 5.0. Ela contém 65.536 pixels; o menor nível observado foi 0, o maior foi 189, a média foi 52,392 e
-46.010 pixels foram diferentes de zero. A @fig:xaxis mostra a mesma
-saída convertida apenas para PNG para facilitar a leitura no relatório. A
-estrutura do crânio aparece preservada, com regiões internas mais claras e
-áreas externas próximas de preto. Isso confirma, de forma visual, o fluxo
-completo entre leitura do volume, amostragem, integração, conversão para byte e
-escrita do arquivo.
+O programa criou uma imagem de saída PGM ASCII com dimensões 256 × 256, usando 
+alguns parâmetros diferentes dos _defaults_: 16 subintervalos de Simpson e slope 
+de $tau$ igual a 5.0. Ela contém 65.536 pixels; o menor nível observado foi 0, 
+o maior foi 189, a média foi 52,392 e 46.010 pixels foram diferentes de zero. 
+A @fig:xaxis mostra a mesma saída convertida apenas para PNG para facilitar a
+leitura no relatório. A estrutura do crânio aparece preservada, com regiões 
+internas mais claras e áreas externas próximas de preto. Isso confirma, de forma 
+visual, o fluxo completo entre leitura do volume, amostragem, integração, conversão
+para byte e escrita do arquivo.
 
 #figure(
   image("xaxis.png", width: 40%),
@@ -282,7 +286,17 @@ diminuí-lo inclui uma parcela maior do volume e aumenta o contraste. A
 interface de callback facilita a inclusão de funções não lineares no futuro,
 mas essa extensão não foi implementada nem medida neste projeto.
 
-Devido à escuridão percebida quando é utilizada a função de transferência com os parâmetros padrão, uma nova alteração foi realizada no código para a versão mais recente do programa. O número no início do arquivo passou a depender do valor máximo encontrado entre os pixels, não sendo mais 255 para qualquer imagem. Assim, as imagens com pixels fracos não ficam completamente escuras, mas ficam com um espectro de cores mais limitado (o pixel mais forte determina o branco máximo). A @fig:newver é um exemplo de um arquivo gerado com a função $tau$ padrão nessa nova versão: o contorno do crânio agora aparece, mas a escala de cinza apresenta menor variação do mais claro para o mais escuro. A @fig:newver é um caso extremo em que o maior valor que um pixel conseguiu atingir foi 2 (devido ao slope fraco de $tau$), portanto, só estavam disponíveis 3 tonalidades no espectro: 0x00, 0x01, e 0x02.
+Devido à escuridão percebida quando é utilizada a função de transferência com os
+parâmetros padrão, uma nova alteração foi realizada no código para a versão mais 
+recente do programa. O número no início do arquivo passou a depender do valor máximo
+encontrado entre os pixels, não sendo mais 255 para qualquer imagem. Assim, as 
+imagens com pixels fracos não ficam completamente escuras, mas ficam com um espectro
+de cores mais limitado (o pixel mais forte determina o branco máximo). A @fig:newver é
+um exemplo de um arquivo gerado com a função $tau$ padrão nessa nova versão: o contorno
+do crânio agora aparece, mas a escala de cinza apresenta menor variação do mais claro
+para o mais escuro. A @fig:newver é um caso extremo em que o maior valor que um pixel
+conseguiu atingir foi 2 (devido ao slope fraco de $tau$), portanto, só estavam
+disponíveis 3 tonalidades no espectro: 0x00, 0x01, e 0x02.
 
 #figure(
   image("newver.png", width: 40%),
