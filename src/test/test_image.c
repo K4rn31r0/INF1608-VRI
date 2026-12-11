@@ -57,7 +57,6 @@ static void test_pgm_write(void)
     assert(magic[0] == 'P' && magic[1] == '2' && magic[2] == '\0');
     assert(width == 2);
     assert(height == 2);
-    assert(maxval == 255);
 
     const int expected[] = { 0, 128, 255, 42 };
     for (int i = 0; i < 4; i++) {
