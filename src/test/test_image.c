@@ -3,7 +3,6 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
 
 static void test_image_create(void)
 {
@@ -38,10 +37,7 @@ static void test_intensity_to_byte(void)
 
 static void test_pgm_write(void)
 {
-    char path[] = "/tmp/test_image_XXXXXX";
-    int fd = mkstemp(path);
-    assert(fd >= 0);
-    assert(close(fd) == 0);
+    const char *path = "test_image_tmp.pgm";
 
     Image *img = image_create(2, 2);
     assert(img != NULL);
