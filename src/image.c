@@ -35,6 +35,7 @@ Image *image_create(int width, int height)
 
 void image_free(Image *img)
 {
+    if (!img) return;
     free(img->pixels);
     free(img);
 }
